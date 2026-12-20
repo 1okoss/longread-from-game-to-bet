@@ -1,0 +1,260 @@
+@font-face{font-family:Press;src:url(serif.ttf) format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Press;src:url(serifbold.ttf) format("truetype");font-style:normal;font-weight:700;font-display:swap}
+@media screen{
+:root{
+ --measure:clamp(680px,51vw,750px);
+ --edge:clamp(36px,4vw,70px);
+ --side:clamp(250px,20vw,316px);
+ --page:calc(var(--measure) + var(--edge) + var(--side));
+ --left:min(calc(50% - var(--measure)/2 - 5vw),calc(100% - var(--page) - 5%));
+ --storyWidth:100%;
+ --copySize:clamp(19px,1.48vw,21px);
+ --body:400 var(--copySize)/1.63 Press,Georgia,serif;
+ --noteFont:400 15px/1.49 Arial,sans-serif;
+ --soft:#dcdfe2;
+ --quiet:#abbaca;
+ --sectionSpace:clamp(48px,5.2vw,86px);
+ --mediaSpace:clamp(30px,3vw,48px);
+ --inset:min(100%,calc(var(--measure) + 145px));
+}
+body#top main>article[id]{
+ width:100%;max-width:none;display:grid;grid-template-columns:var(--left) var(--measure) var(--edge) var(--side) minmax(0,1fr);
+ margin:0;padding:var(--sectionSpace) 0;border:none;align-items:start;
+}
+body#top main>article+article[id]{padding-top:0}
+body#top main>article[id]>:not([id=run]){
+ grid-column:2;width:100%;max-width:none;margin-inline:0;min-width:0;
+}
+body#top main>article[id]>:is(.spread,.portraits,.examples,#choices,#player,#outcome,.offers,#interactive1,#interactive3,#interactive4,.contacts){
+ grid-column:2/5;max-width:var(--inset)
+}
+body#top main>article[id]>.spread,body#top main>article[id]>.contacts{max-width:none}
+body#top main>article[id]>.spread{
+ display:grid;grid-template-columns:var(--measure) var(--edge) var(--side);align-items:start;
+ margin-block:0 1.15em;
+}
+.copy{grid-column:1;min-width:0}
+.marginal{grid-column:3;min-width:0;padding-top:5px}
+body#top main>article[id]>.spread>:is(.copy,.marginal)>:first-child{margin-top:0}
+body#top main>article[id]>.spread>:is(.copy,.marginal)>:last-child{margin-bottom:0}
+main>article>p:not(.hint),.copy>p,.contacts section p,main>article details :is(p:not(.hint),li),main>article>.statute li,
+main>article#practice details li,main>article#law details p,main>article#c1 details p:not(.hint),main>article#help .contacts p,main>article>.video-ph p,
+main>article#questions>p,main>article>p.lead,#outcome>p:not(.hint),#about>ul li,#final figcaption p{
+ font:var(--body);color:var(--soft);text-align:left;text-wrap:pretty;letter-spacing:normal
+}
+main>article>p:not(.hint),.copy>p,main>article#questions>p{margin:0 0 1.02em}
+main>article>p:not(.hint):last-child{margin-bottom:0}
+main>article#start .spread:first-child .copy>p{font-size:1.16em;line-height:1.5;color:#eff1f2}
+main>article>h2.title,main>article#associations>h2.title,main>article>h2{font-size:clamp(30px,2.7vw,41px);margin:1em 0 .58em}
+main>article>h2.title.chapterHeading{font-size:clamp(41px,4.2vw,62px)}
+main>article>h2.key,main>article#questions>h2.key,main>article#next>h2.key{margin:1em 0 0;font:500 clamp(29px,2.55vw,39px)/1.25 Os}
+main>article#questions>p{margin:2em 0 0}
+#question{min-height:0;padding:clamp(52px,7vw,125px) 5% clamp(40px,6vw,92px) var(--left);place-items:start}
+#question h2{max-width:min(var(--page),940px);font-size:clamp(36px,4.05vw,66px);line-height:1.2}
+body#top main>article#questions{padding-top:0}
+#questions{background:#060a10}
+body#top main>article[id]>:first-child{margin-top:0}
+body#top main>article[id]>:last-child{margin-bottom:0}
+body#top main>article[id]>h2.key:not(:last-child),#outcome .key{grid-column:2/5;max-width:920px;margin-block:clamp(42px,5vw,86px);font-size:clamp(34px,4vw,58px)}
+#outcome .key{border-left:3px solid var(--red);padding-left:clamp(15px,2.5vw,36px)}
+#outcome p,#notes,#analysis blockquote{margin-left:0}
+main>article>.emphasis{background:none;font-weight:bold!important;padding-left:22px}
+main>article .credit,main>article .hint,#proof figcaption,.marginal p,.marginal b,.marginal .credit{
+ font:var(--noteFont);color:var(--quiet);overflow-wrap:anywhere
+}
+main>article .marginal p{margin:0 0 10px}
+main>article .marginal .credit{margin:10px 0 0;font-size:14px}
+main>article .marginal .credit + .credit{margin-top:12px}
+main>article .marginal a,main>article .credit a{color:#b4cee3;text-decoration-thickness:1px;text-decoration-color:#8eb8d377;text-underline-offset:3px}
+main>article .marginal a:hover{color:white}
+main>article .marginal strong,.marginal [data-value]:before{
+ display:block;color:#b1d5f3;font:600 clamp(56px,4.6vw,76px)/1.1 Os;letter-spacing:-.03em;margin:0 0 10px
+}
+.marginal [data-value]:before{content:attr(data-value)}
+main>article .survey .marginal strong{color:#fa696b}
+main>article .marginal b{display:block;color:#e3e7ed}
+main>article .fundRow .marginal strong{font-size:clamp(35px,3vw,48px);white-space:nowrap}
+.marginal figure{margin:0}
+.marginal figure>div{position:relative;overflow:hidden}
+.marginal figure img{width:100%;display:block}
+.marginal figure i{position:absolute;transition:box-shadow .65s .3s,outline-color .5s .35s}
+.marginal figure.seen i{outline:2px solid #ff5656;box-shadow:0 0 0 500px #06091050}
+.marginal figcaption{font:14px/1.48 Arial;color:var(--quiet);margin-top:9px}
+.marginal .ring{width:148px;font-size:44px}
+main>article .statline strong{font:700 1em Press;display:inline;color:inherit;letter-spacing:0;margin:0}
+main>article .copy>p.emphasis{font-weight:700;color:#e6e9eb}
+main>article>.spread.cited .marginal{padding-top:6px}
+main>article>.spread.cited .marginal .credit:first-child{margin-top:0}
+body#top main>article#start{padding-bottom:var(--mediaSpace)}
+body#top main>article#start .spread.survey{margin-bottom:22px}
+
+body#top main>article#start .spread.survey + p{padding:0}
+body#top main>article#start .spread.ageLaw{margin-bottom:26px}
+#streams .portraits{display:grid;gap:22px;margin-top:12px}
+#streams .portrait img{aspect-ratio:1.65;object-fit:cover}
+#streams .portrait .credit{font-size:13px;margin:6px 0}
+#streams .portraits figcaption{padding:0}
+#streams .portraits figcaption strong{font-size:32px}
+#streams .portraits figcaption h3{margin-top:12px}
+body#top main>article#streams>.pair+p.hint{margin:16px 0 var(--mediaSpace)}
+main>article #proof{margin-block:12px var(--mediaSpace);gap:20px;align-items:start}
+main>article #proof figure{min-width:0}
+#proof .shot .region{font-size:2.55cqw}
+main>article .examples .shot{isolation:isolate}
+main>article .examples .shot .region{outline-offset:-1px}
+#world{padding:0}
+#world #explore{width:100%;aspect-ratio:2.05;max-width:none}
+#world .fieldHeading,#world #caption{width:var(--measure);max-width:var(--measure);margin-left:var(--left)}
+#world #caption{padding:16px 0;min-height:0}
+#world .fieldHeading h2{font-size:clamp(30px,2.7vw,41px)}
+#world .fieldHeading p{font-size:17px}
+#discovery>h2{width:min(90%,920px);margin-left:var(--left);max-width:var(--page)}
+body#top main>article#associations .actions{margin-top:18px}
+main>article>:is(#interactive1,#interactive3,#interactive4)>:is(h3,p,.interactive-label),.found-counter,.find-ads .reveal,#interactive3 .reveal{margin-left:0}
+main>article>.panel+.panel{border:0;padding-top:0;margin-top:25px}
+main>article>.panel{margin-block:20px var(--mediaSpace)}
+#interactive3 .chain{margin-block:18px}
+#logos{grid-template-columns:repeat(5,minmax(0,1fr))}
+#logos button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;gap:5px}
+#photo img{height:350px}
+main>article#law>#quiz{margin:18px 0 var(--mediaSpace);padding-block:26px}
+main>article>.panel h3{font-size:clamp(24px,2.1vw,31px)}
+body#top main>article[id]>#run{grid-column:1/-1;width:100%;margin-inline:0;align-self:stretch}
+#scenario .indications{display:block;margin:10px 0 26px;padding-left:0}
+#scenario .indications p{font:var(--body);padding:0 0 0 30px;background:none;color:var(--soft);position:relative;margin:0 0 12px}
+#scenario .indications p:before{content:'—';color:#ff7373;position:absolute;left:0}
+body#top main>article .video-ph{padding:20px 0;border:0;margin-top:16px}
+body#top main>article[id]>.warning{margin:12px 0 var(--mediaSpace)}
+.warning .space{width:100%;max-width:none;height:clamp(150px,14vw,220px);margin:0}
+.warning .marginal p{margin:0 0 10px}
+main>article#law>.statute{background:none;border-left:2px solid #e95b5b;padding:0 0 0 26px;margin:8px 0 22px}
+main>article#law>.statute ul{padding:0;margin:0;list-style:none}
+main>article#law>.statute li{margin-block:6px}
+main>article:is(#practice,#law,#c1)>details,main>article .roles details,main>article .offers details{
+ border:none;border-bottom:1px solid #93aec539;background:none;margin:0;padding-inline:0
+}
+main>article details summary{font:500 22px/1.32 Os;padding:18px 0}
+main>article details[open] summary{color:#b4d7f0}
+main>article .offers summary{color:#ff8686}
+main>article .offers details{border-top:1px solid #ce5858;border-bottom:0}
+main>article .roles{display:block;margin:0}
+body#top main>article#practice>details{margin:0}
+main>article details ul{padding-left:1.25em}
+main>article details li+li{margin-top:10px}
+main>article .roles p,.offers p{margin:0}
+#check label,#feedback label{font:18px/1.48 Arial}
+#support{padding:15px 0 0}
+#support p{font:var(--body)}
+body#top main>article#help>.contacts{display:block;margin:0}
+#help .contacts section,#help .contacts section:first-child{
+ display:grid;grid-template-columns:var(--measure) var(--edge) var(--side);padding:24px 0;align-items:start;background:none;border-top:var(--rule);
+}
+#help .contactText{grid-column:1}
+#help .contactLinks,#help #print{grid-column:3}
+#help .contacts a[href^="tel"]{font-size:clamp(23px,1.9vw,29px);line-height:1.25;margin:0 0 12px}
+#help .contactLinks .action{margin-top:5px}
+#help .contacts section p{margin:0 0 14px}
+#help .contacts section p:last-child{margin-bottom:0}
+#help .contacts section:last-child h3,#help .contacts section:last-child p{grid-column:1}
+#help .contacts section:last-child #print{grid-row:1/3;align-self:start;margin:0}
+#help .contacts h3{margin:0 0 15px}
+body#top main>article#limit>a.action{margin:5px 0 26px}
+main>article#help,.contacts{--red:#a6cff4}
+#practice .action,#help .action,#limit .action,#support .action{background:transparent;padding:0;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#81a6c589;color:#b0d8f8;line-height:1.55;text-align:left}
+#practice .action:hover,#help .action:hover,#limit .action:hover{color:white}
+#final figcaption p{text-shadow:0 2px 6px #000}
+body#top main>article#poll form fieldset{margin-block:18px 28px}
+#poll fieldset label{padding:10px 0}
+.scene{opacity:.22}
+.scene[data-tone="3"]{opacity:.42}
+#about .panel{border:0;padding:0;background:none}
+@media(max-width:1119px){
+ :root{--measure:min(90vw,720px);--edge:0px;--side:0px;--left:calc((100% - var(--measure))/2);--page:var(--measure)}
+ body#top main>article[id]>.spread{display:block}
+ .marginal{padding:0;margin-top:14px}
+ .marginal p,.marginal b{max-width:560px}
+ .cited .marginal{margin-bottom:22px}
+ body#top main>article#start .spread.survey .marginal{margin-bottom:0}
+ .ageLaw .marginal>div,.survey .marginal>div{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center}
+ .ageLaw .marginal strong,.survey .marginal strong{grid-row:1/3;margin:0;font-size:54px}
+ .ageLaw .marginal>div p,.survey .marginal>div p{margin:0}
+ .fact .marginal{display:flex;gap:18px;align-items:center}
+ .fact .marginal [data-value]:before{font-size:52px;margin:0}
+ .fact .marginal p.credit{margin:0}
+ .documentary .marginal figure{max-width:520px}
+ .marginal .ring{width:118px}
+ .warning .marginal>div{margin-top:16px}
+ #help .contacts section,#help .contacts section:first-child{display:block}
+ #help .contactLinks,#help .contacts section:last-child #print{margin-top:18px}
+ #world #explore{aspect-ratio:1.72}
+ #world #caption,#world .fieldHeading{margin-inline:auto}
+ #question{padding-inline:var(--left)}
+ #proof .shot .region{font-size:2.7cqw}
+ #photo img{height:300px}
+}
+@media(max-width:700px){
+ :root{--measure:89vw;--copySize:18px;--sectionSpace:40px;--mediaSpace:28px}
+ #world #explore{aspect-ratio:1.02}
+ #question h2{font-size:clamp(30px,7vw,39px)}
+ #question{padding-block:40px}
+ .marginal .credit{font-size:14px}
+ main>article .credit,main>article .hint{font-size:14px}
+ #streams .portraits{grid-template-columns:1fr}
+ #proof{grid-template-columns:1fr}
+ #logos button{font-size:10px}
+ #photo img{height:275px}
+ #help .contacts h3{font-size:24px}
+ #practice summary,#law summary,main>article details summary{font-size:20px}
+ main>article .offers{display:block}
+ main>article .offers summary{font-size:19px}
+ #check label,#feedback label{font-size:17px}
+ .warning .space{height:125px}
+ main>article .spread{min-width:0}
+ main>article .copy,main>article .marginal{overflow-wrap:break-word}
+ #world .fieldHeading p{font-size:16px}
+ #world #caption{font-size:15px}
+ #help .contactLinks a.action,#help #print{min-height:40px}
+ #help .contacts a[href^="tel"]{font-size:clamp(22px,6.1vw,30px)}
+ #final{padding-bottom:60px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #world #explore{aspect-ratio:2.04}
+}
+}
+@media print{#help .contacts section:last-child #print{display:none!important}}
+@media screen{
+ body#top main>article#help>.contacts{max-width:none}
+ body#top main>article#help .contacts a[href^="tel"]{font-size:clamp(23px,2vw,30px);margin-top:0;text-decoration-thickness:1px}
+ body#top main>article#help .contacts a[href="tel:124"]{font-size:20px;line-height:1.35}
+ body#top main>article#help #print{margin:0}
+ body#top main>article#questions>h2.key{grid-column:2;max-width:none;margin:0 0 .76em;font-size:clamp(29px,2.4vw,36px)}
+ main>article#questions>p{margin-top:16px}
+ body#top main>article#questions{padding-top:10px}
+ main>article .copy>p.emphasis{background:none;border-left:2px solid #e45454;padding-left:22px}
+ #scenario .indications p{margin:0 0 10px}
+ body#top main>article#c1>.spread.ringRow{margin-bottom:1em}
+ body#top main>article#c1>.spread.fundRow{margin-bottom:0}
+ body#top main>article#start .spread.survey{margin-bottom:0}
+ @media(max-width:1119px){
+  body#top main>article#start .spread.survey{margin-bottom:1.1em}
+  body#top main>article#help #print{margin-top:18px}
+ }
+}
+@media screen{
+ body#top main>article#help .contacts section{padding:24px 0}
+ .fundRow>strong{font:600 clamp(35px,3vw,48px)/1.16 Os;letter-spacing:-.025em;color:#b1d5f3;display:block;margin-bottom:12px}
+ @media(min-width:1120px){
+  .fundRow>strong{grid-column:3;grid-row:1}
+  .fundRow .copy{grid-column:1;grid-row:1/3}
+  .fundRow .marginal{grid-column:3;grid-row:2;padding:0}
+  body#top main>article[id]>.fundRow{grid-template-rows:auto 1fr}
+ }
+ @media(max-width:1119px){
+  .fundRow .copy{display:contents}
+  body#top main>article[id]>.fundRow{display:flex;flex-direction:column}
+  .fundRow .marginal{order:1;margin:0 0 20px}
+  .fundRow .copy p:first-child{margin-bottom:10px}
+  .fundRow .copy p:not(:first-child){order:2}
+  .ageLaw .marginal>div p{grid-row:1/3}
+ }
+}
