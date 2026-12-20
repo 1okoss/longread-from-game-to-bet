@@ -2,9 +2,67 @@ const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 initInteractives()
 
-function showTeam(t){
- all('#logos button').forEach((b,i)=>{b.classList.toggle('active',TEAMS[i]===t);b.setAttribute('aria-pressed',TEAMS[i]===t)})
- $('#photo').innerHTML='<img src="img/form-'+t.slug+'.jpg" alt="Игровая форма '+esc(t.name)+'"><div><h3>'+esc(t.name)+'</h3><div class="hint">'+esc(t.country)+' · № '+t.rank+' в подборке</div><h4>Спонсоры</h4>'+t.sponsors.map(s=>'<div class="sponsor-item"><b>'+esc(s.brand)+'</b> — '+esc(s.note)+'</div>').join('')+'</div>'
+function showTeam(team){
+ const host=$('#photo')
+ let index=0,visible=false
+ all('#logos button').forEach((b,i)=>{
+  b.classList.toggle('active',TEAMS[i]===team)
+  b.setAttribute('aria-pressed',TEAMS[i]===team)
+ })
+ const total=team.photos.length
+ host.innerHTML='<div class="kitTitle"><h3>'+team.name+'</h3><span>'+total+(total===1?' фотография':' фотографии')+'</span></div>'+
+ '<div class="kitCount" aria-live="polite"></div><div class="kitFrame"></div>'+
+ '<div class="kitTools">'+(total>1?'<div class="kitPager"><button type="button" aria-label="Предыдущая фотография">←</button><span aria-live="polite"></span><button type="button" aria-label="Следующая фотография">→</button></div>':'')+
+ '<button type="button" class="kitToggle" aria-pressed="false"></button></div>'+
+ '<div class="kitInfo" role="status" hidden></div><div class="kitText"></div>'+
+ '<p class="kitNote">'+team.note+'</p>'+
+ '<div class="kitSources">Анализ охватывает только представленные фотографии. Это не полный список партнёров команды.'+
+ '<details class="cite"><summary>'+(team.source?'Источники':'Источник')+'</summary><div>Фотографии — HLTV.'+
+ (team.source?' <a href="'+team.source[1]+'" target="_blank" rel="noopener noreferrer">'+team.source[0]+'</a>':'')+'</div></details></div>'
+ const find=s=>host.querySelector(s), frame=find('.kitFrame'),info=find('.kitInfo'),toggle=find('.kitToggle')
+ function showMarks(){
+  frame.querySelectorAll('button').forEach(b=>{b.hidden=!visible;b.setAttribute('aria-pressed','false')})
+  toggle.setAttribute('aria-pressed',visible)
+  toggle.textContent=visible?'Скрыть выделения':'Показать рекламу и связанные логотипы'
+  info.hidden=true
+ }
+ toggle.onclick=()=>{visible=!visible;showMarks()}
+ function render(){
+  const [id,others,...brands]=team.photos[index]
+  const height=id===1?720:320
+  const path='img/jerseys/'+id+(id<=12?'.webp':id===17?'.jpg':'.png')
+  const related=brands.filter(([name])=>jerseyRelated.has(name)).length
+  find('.kitCount').textContent='Бренды азартных игр на снимке — '+(brands.length-related)+(related?' · Смежные сервисы — '+related:'')
+  if(total>1)find('.kitPager span').textContent=(index+1)+' / '+total
+  frame.classList.toggle('portrait',id===1)
+  frame.innerHTML='<a href="'+path+'" target="_blank" rel="noopener" aria-label="Открыть оригинал фотографии в новой вкладке"><img width="480" height="'+height+'" src="'+path+'" alt="Форма '+team.name+', фото '+(index+1)+'"></a>'
+  for(const [brand,place,...rects] of brands){
+   rects.forEach(([x,y,r,b],i)=>{
+    const hit=document.createElement('button')
+    hit.type='button'
+    hit.setAttribute('aria-label',brand+' — '+place+(rects.length>1?', '+(i+1)+' из '+rects.length:''))
+    Object.assign(hit.style,{left:x/480*100+'%',top:y/height*100+'%',width:(r-x)/480*100+'%',height:(b-y)/height*100+'%'})
+    hit.onclick=()=>{
+     frame.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===hit))
+     info.textContent=brand+' — '+jerseyBrands[brand]+'. '+place+'.'
+     info.hidden=false
+     if(info.getBoundingClientRect().bottom>innerHeight)info.scrollIntoView({block:'nearest'})
+    }
+    frame.append(hit)
+   })
+  }
+  toggle.hidden=!brands.length
+  showMarks()
+  const line=name=>'<strong>'+name+'</strong> — '+jerseyBrands[name]+'.'
+  find('.kitText').innerHTML=(brands.length?'<h4>Реклама и связанные логотипы</h4>'+brands.map(([name,place])=>'<p>'+line(name)+' '+place+'.</p>').join(''):'<p>На форме нет различимых логотипов азартных брендов.</p>')+
+   (others.length?'<h4>Другие бренды на форме</h4>'+others.map(name=>'<p>'+line(name)+'</p>').join(''):'')
+ }
+ host.querySelectorAll('.kitPager button').forEach((btn,i)=>btn.onclick=()=>{
+  index=(index+(i?1:-1)+total)%total
+  render()
+  if(frame.getBoundingClientRect().top<64)frame.scrollIntoView({block:'start'})
+ })
+ render()
 }
 TEAMS.forEach(t=>{
  const b=document.createElement('button')

@@ -1,22 +1,23 @@
 const cards=[
  {name:'Игровая мышь',text:'Мышь помогает управлять движениями в игре. В этом примере на ней нет рекламы.'},
- {name:'Любимая команда',ad:true,photo:'img/form-betboom.jpg',credit:'Форма BetBoom Team · HLTV',marks:[[60,59,6,7],[44,67,22,11]],text:'Ты следишь за любимой командой. Вместе с её логотипом ты можешь регулярно видеть и логотип букмекерского партнёра'},
+ {name:'Любимая команда',ad:true,label:'Надпись Stake на форме',marks:[[52.5,60,13,11]],text:'Ты следишь за любимой командой. Вместе с её логотипом ты можешь регулярно видеть и логотип букмекерского партнёра'},
  {name:'Тренер',ad:true,label:'Нашивка на форме',text:'Даже тренер, которого ты ассоциируешь с киберспортом, может транслировать рекламу через форму и спонсорские материалы'},
- {name:'Киберспортивный турнир',ad:true,label:'Баннер у сцены',text:'Ты смотришь соревнование. Букмекерский бренд может присутствовать в оформлении сцены, трансляции и рекламных заставках'},
- {name:'Любимый стример',ad:true,label:'Вставка в эфире',text:'Ты включаешь трансляцию любимого автора, а вместе с привычным контентом можешь получать рекламу ставок'},
+ {name:'Киберспортивный турнир',ad:true,label:'Баннер у сцены',photo:'arena',marks:[[54,41,43,5.8],[76.5,50.5,5.4,15]],text:'Ты смотришь соревнование. Букмекерский бренд может присутствовать в оформлении сцены, трансляции и рекламных заставках'},
+ {name:'Любимый стример',ad:true,label:'Вставка в эфире',photo:'stream',marks:[[34.5,72,59,27.8]],text:'Ты включаешь трансляцию любимого автора, а вместе с привычным контентом можешь получать рекламу ставок'},
  {name:'Игровая клавиатура',text:'Клавиши нужны для игровых команд. В этом примере на клавиатуре нет рекламы.'}
 ]
 const grid=$('#choices'), confirmBtn=$('#confirm'), outcome=$('#outcome'), picked=$('#picked')
 const selected=new Set()
 function renderChoices(){
  grid.innerHTML=cards.map((c,i)=>{
- const pic='<span class="subject"></span>'
- const evidence=c.photo?'<span class="evidence"><img src="'+c.photo+'" alt="На форме выделены надписи BB и BB TEAM">'+c.marks.map(([x,y,w,h])=>'<i style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%"></i>').join('')+'</span>':pic
+ const pic=c.photo?'<span class="cardCrop"><span class="cardImage '+c.photo+'"><img src="img/association-'+c.photo+'.png" alt=""></span></span>':'<span class="subject"></span>'
+ const frames=(c.marks||[]).map(([x,y,w,h])=>'<i style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%"></i>').join('')
+ const evidence=frames?pic.replace('</span>',frames+'</span>'):pic
  return `<button class="choice" aria-pressed="false" style="--pos:${i%2*100}% ${Math.floor(i/2)*50}%;--delay:${i*110}ms">
  <span class="turn">
  <span class="face">${pic}<b>${c.name}</b></span>
  <span class="reverse ${c.ad?'ad':''}" aria-hidden="true">${evidence}
- <small>${c.credit?'Форма BetBoom Team':(c.ad?'Схема · '+c.label:'Без рекламы')}</small>
+ <small>${c.marks?c.label:(c.ad?'Схема · '+c.label:'Без рекламы')}</small>
  <b>${c.name}</b><span class="explain">${c.text}</span></span></span>
  <span class="tick" aria-hidden="true">✓</span></button>`
  }).join('')

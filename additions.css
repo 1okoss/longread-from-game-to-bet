@@ -82,8 +82,8 @@
 .choice:nth-child(3) .reverse .subject:before{top:0;bottom:-50%}
 .ad .subject:after{position:absolute;border:2px dashed #ff7676;background:#ca243343;box-shadow:0 0 0 1px #1119;content:''}
 .choice:nth-child(3) .ad .subject:after{left:33%;top:51%;width:14%;height:10%}
-.choice:nth-child(4) .ad .subject:after{left:15%;bottom:18%;width:70%;height:11%}
-.choice:nth-child(5) .ad .subject:after{content:'РЕКЛАМНАЯ ВСТАВКА';bottom:8%;left:5%;padding:4px 7px;background:#49161ed9;font: bold clamp(9px,1vw,12px) Consolas,monospace}
+
+
 .scene:not([data-tone="3"]) .risk{visibility:hidden}
 .viewer figcaption{position:relative;text-shadow:0 1px 5px #080c11}
 @media(min-width:360px) and (max-width:420px){
@@ -94,3 +94,28 @@
 .flipped .choice b{font-size:21px}
 .flipped .explain{font-size:16px}
 }
+
+/* Association sheet: two columns, three rows, with edge padding. */
+#choices .face .subject{position:relative;overflow:hidden;aspect-ratio:5/4;margin:0;background:none}
+#choices .face .subject:before,#choices .reverse .subject:before{
+ content:"";position:absolute;inset:0;background:url(img/cards-associations.png) var(--pos)/200% 300% no-repeat
+}
+#choices .face .subject:before{inset:0 -10%}
+#choices .face .subject:before,#choices .reverse .subject:before{transform:scale(1.012)}
+#choices .choice:nth-child(3) .ad .subject:after{left:22%;top:64%;width:21%;height:11%}
+
+#logos img[src$="logo-spirit.png"]{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #ffffff90)}
+#choices .choice:is(:nth-child(2),:nth-child(3),:nth-child(4)) .face .subject:before{inset:0 -20% 0 0}
+#choices .choice:first-child .face .subject{background:white}
+#choices .choice:first-child .face .subject:before{inset:8.3333% 0}
+
+#choices .cardCrop,#choices .choice:nth-child(2) .reverse .subject{display:block;position:relative;width:100%;aspect-ratio:5/4;overflow:hidden;flex:none;background:#0a1018}
+#choices .choice:nth-child(2) .reverse .subject:before{inset:0 -20% 0 0}
+#choices .choice:nth-child(2) .reverse .subject:after{content:none}
+#choices .cardImage{display:block;position:relative;height:100%;width:fit-content;margin:auto}
+#choices .cardImage.arena{width:120.047%;margin-left:-17%}
+#choices .cardImage.stream{width:88.46154%}
+#choices .cardImage img{display:block;width:100%;height:auto;max-width:none}
+#choices .cardImage.stream:after{content:'';position:absolute;left:51%;top:87%;width:26%;height:6%;backdrop-filter:blur(8px);background:#192639db}
+#choices .reverse i{position:absolute;box-sizing:border-box;border:2px solid #ff454b;box-shadow:0 0 0 1px #17131a;pointer-events:none}
+#logos img[src$="logo-vitality.png"]{filter:drop-shadow(0 0 1px white) drop-shadow(0 0 3px #ffffff90)}
